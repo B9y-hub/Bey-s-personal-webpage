@@ -1,0 +1,624 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>个人网站</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            margin: 0;
+            padding: 0;
+            color: #333;
+            background-color: #f8f9fa;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        header {
+            background-color: #fff;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            padding: 20px 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .logo {
+            font-size: 24px;
+            font-weight: bold;
+            color: #333;
+            text-decoration: none;
+        }
+        .nav-links {
+            display: flex;
+            list-style: none;
+        }
+        .nav-links li {
+            margin-left: 30px;
+        }
+        .nav-links a {
+            color: #333;
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+            position: relative;
+            padding: 8px 0;
+        }
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background-color: #007bff;
+            transition: width 0.3s;
+        }
+        .nav-links a:hover {
+            color: #007bff;
+        }
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+        section {
+            padding: 80px 0;
+        }
+        .section-title {
+            text-align: center;
+            margin-bottom: 40px;
+            font-size: 28px;
+            color: #333;
+            position: relative;
+        }
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 80px;
+            height: 4px;
+            background-color: #007bff;
+            margin: 15px auto 0;
+        }
+        /* 首屏展示区 */
+        #hero {
+            background-color: #000;
+            padding: 100px 0;
+            background-image: url('hero-background.jpg');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            filter: grayscale(100%);
+        }
+        #hero h1 {
+            font-size: 42px;
+            margin-bottom: 20px;
+        }
+        #hero p {
+            font-size: 18px;
+            margin-bottom: 30px;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        .hero-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+        .btn {
+            display: inline-block;
+            background-color: #007bff;
+            color: white;
+            padding: 12px 25px;
+            border-radius: 5px;
+            text-decoration: none;
+            font-weight: 500;
+            transition: background-color 0.3s, transform 0.3s;
+        }
+        .btn:hover {
+            background-color: #0056b3;
+            transform: translateY(-3px);
+        }
+        /* 关于我部分 */
+        #about {
+            background-color: #fff;
+            padding: 60px 0;
+        }
+        .about-content {
+            display: flex;
+            align-items: center;
+            gap: 40px;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+        .profile-img {
+            width: 300px;
+            height: 300px;
+            border-radius: 50%;
+            object-fit: cover;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+            border: 5px solid #fff;
+            transition: transform 0.3s ease;
+        }
+        .profile-img:hover {
+            transform: scale(1.03);
+        }
+        .about-text {
+            flex: 1;
+        }
+        .about-text h3 {
+            font-size: 24px;
+            margin-bottom: 20px;
+            color: #333;
+        }
+        .about-text p {
+            margin-bottom: 15px;
+            font-size: 16px;
+            color: #666;
+        }
+        .hobbies {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 20px;
+        }
+        .hobby-tag {
+            background-color: #f0f0f0;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 14px;
+            color: #333;
+        }
+        /* 游戏展示部分 */
+        #games {
+            background-color: #f9f9f9;
+            padding: 60px 0;
+        }
+        .games-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 30px;
+        }
+        .profile-img-container {
+            position: relative;
+            width: 300px;
+            height: 300px;
+            margin: 0 auto;
+            padding: 15px;
+            background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+            border-radius: 50%;
+            box-shadow: 0 10px 30px rgba(99, 102, 241, 0.15), 0 0 0 1px rgba(0, 123, 255, 0.1);
+        }
+        .profile-img-container::before {
+            content: '';
+            position: absolute;
+            top: 10px;
+            left: 10px;
+            right: 10px;
+            bottom: 10px;
+            border: 1px dashed rgba(0, 123, 255, 0.3);
+            border-radius: 50%;
+            z-index: 1;
+            animation: rotate 15s linear infinite;
+        }
+        @keyframes rotate {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        .profile-img-container::after {
+            content: '✦';
+            position: absolute;
+            width: 30px;
+            height: 30px;
+            top: 20px;
+            right: 20px;
+            background-color: #007bff;
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.2);
+            z-index: 2;
+        }
+        .game-card {
+            background-color: #fff;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+            transition: transform 0.3s, box-shadow 0.3s;
+            position: relative;
+            border: 1px solid #f0f0f0;
+        }
+        .game-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: linear-gradient(90deg, #007bff, #6610f2);
+        }
+        .game-card::after {
+            content: '🎮';
+            position: absolute;
+            bottom: 10px;
+            right: 10px;
+            width: 30px;
+            height: 30px;
+            background-color: rgba(0, 123, 255, 0.1);
+            color: #007bff;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 16px;
+        }
+        .game-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.12);
+        }
+        .game-img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            border-bottom: 3px solid #007bff;
+            transition: transform 0.3s ease;
+        }
+        .game-card:hover .game-img {
+            transform: scale(1.05);
+        }
+        .game-info {
+            padding: 20px;
+        }
+        .game-title {
+            font-size: 20px;
+            margin-bottom: 10px;
+            color: #333;
+        }
+        .game-desc {
+            font-size: 14px;
+            color: #666;
+            margin-bottom: 20px;
+        }
+        .play-btn {
+            display: inline-block;
+            background-color: #007bff;
+            color: #fff;
+            padding: 8px 15px;
+            border-radius: 5px;
+            text-decoration: none;
+            font-weight: 500;
+            transition: background-color 0.3s;
+        }
+        .play-btn:hover {
+            background-color: #0056b3;
+        }
+        /* 视频展示部分 */
+        .videos-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 30px;
+        }
+        .video-card {
+            background-color: #fff;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+            position: relative;
+            border: 1px solid #f0f0f0;
+            transition: transform 0.s, box-shadow 0.3s;
+        }
+        .video-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: linear-gradient(90deg, #28a745, #20c997);
+        }
+        .video-card::after {
+            content: '📹';
+            position: absolute;
+            bottom: 10px;
+            right: 10px;
+            width: 30px;
+            height: 30px;
+            background-color: rgba(40, 167, 69, 0.1);
+            color: #28a745;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 16px;
+        }
+        .video-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.12);
+        }
+        .video-thumbnail {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            border-bottom: 3px solid #007bff;
+            transition: transform 0.3s ease;
+        }
+        .video-card:hover .video-thumbnail {
+            transform: scale(1.05);
+        }
+        .video-info {
+            padding: 20px;
+        }
+        .video-title {
+            font-size: 20px;
+            margin-bottom: 10px;
+            color: #333;
+        }
+        .video-desc {
+            font-size: 14px;
+            color: #666;
+        }
+        .profile-img, .game-img, .video-thumbnail {
+            filter: none;
+        }
+        /* 联系方式部分 */
+        #contact {
+            background-color: #f9f9f9;
+            padding: 60px 0;
+            text-align: center;
+        }
+        .contact-info {
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        .contact-item {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 15px;
+            margin-bottom: 20px;
+            font-size: 18px;
+        }
+        .contact-item i {
+            font-size: 24px;
+            color: #007bff;
+        }
+        footer {
+            background-color: #333;
+            color: #fff;
+            text-align: center;
+            padding: 20px 0;
+        }
+        /* 响应式设计 */
+        @media (max-width: 768px) {
+            .about-content {
+                flex-direction: column;
+                text-align: center;
+            }
+            .hobbies {
+                justify-content: center;
+            }
+            .nav-links {
+                display: none;
+            }
+        }
+        /* 3D模型板块样式 */
+        #3d-models {
+            scroll-margin-top: 300px;
+        }
+        .models-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 3rem;
+            padding: 1rem;
+        }
+        .model-card img {
+            max-width: 65%;
+            width: auto;
+            height: auto;
+            object-fit: contain;
+        }
+        .model-card {
+            display: flex;
+            justify-content: center;
+        }
+    </style>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <header>
+        <div class="container">
+            <nav>
+                <a href="#" class="logo">个人网站</a>
+                <ul class="nav-links">
+                    <li><a href="#about">关于我</a></li>
+                    <li><a href="#games">我的游戏</a></li>
+                    <li><a href="#videos">我的视频</a></li>
+                    <li><a href="#3d-models">3D模型</a></li>
+                    <li><a href="#contact">联系方式</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- 首屏展示区 -->
+    <section id="hero">
+        <div class="container">
+            <h1>欢迎来到我的个人网站</h1>
+            <p>探索我的作品、游戏和视频</p>
+            <div class="hero-buttons">
+                <a href="#about" class="btn">了解我</a>
+                <a href="#games" class="btn">我的游戏</a>
+                <a href="#videos" class="btn">我的视频</a>
+            </div>
+        </div>
+    </section>
+
+    <section id="about">
+        <div class="container">
+            <h2 class="section-title">关于我</h2>
+            <div class="about-content">
+                <div class="profile-img-container">
+                    <img src="picture/avatar.jpg" alt="吴宇馨" class="profile-img">
+                </div>
+                <div class="about-text">
+                    <h3>你好，我是吴宇馨</h3>
+                    <p>欢迎来到我的个人网站！我是一名热爱创意和技术的开发者，喜欢将艺术与科技结合，创造有趣且有价值的作品。</p>
+                    <p>我擅长前端开发和设计，同时对游戏开发和视频创作也充满热情。通过这个网站，你可以了解我的作品和兴趣爱好。</p>
+                    <h3>我的爱好</h3>
+                    <div class="hobbies">
+                        <span class="hobby-tag"><i class="fas fa-palette"></i> 素描</span>
+                        <span class="hobby-tag"><i class="fas fa-camera"></i> 拍照</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="games">
+        <div class="container">
+            <h2 class="section-title">我的游戏</h2>
+            <div class="games-grid">
+                <div class="game-card">
+                    <img src="game-screenshot.jpg" alt="游戏截图" class="game-img">
+                    <div class="game-info">
+                        <h3 class="game-title">终极版消消乐</h3>
+                        <p class="game-desc">🎮 游戏说明 
+ 使用方向键 ↑ ↓ ← → 移动光标（只能移动到有方块的格子） 
+ 按空格键选择当前方块，再次按空格取消选择 
+ 连续选中3个或以上相邻同色块可消除，每块+2分 
+ 每个被消除方块播放彩色爆炸动画 
+ 按 H 键可获得提示（每局最多使用3次） 
+ 游戏无法再消除时，点击“下一局”继续挑战，难度提升！</p>
+                        <a href="game/终极版消消乐.html" class="play-btn">开始游戏</a>
+                    </div>
+                </div>
+                <!-- 可以添加更多游戏卡片 -->
+            </div>
+        </div>
+    </section>
+
+    <section id="videos">
+        <div class="container">
+            <h2 class="section-title">我的视频</h2>
+            <div class="videos-grid">
+                <div class="video-card">
+                    <video controls poster="picture/gameplay.jpg" title="picture">
+                        <source src="V/3b743e7f45710faf396b9885d62d2b58.mp4" type="video/mp4">
+                    </video>
+                    <div class="video-info">
+                        <h3 class="video-title">picture</h3>
+                        <p class="video-desc">照片展示 | 双击放大</p>
+                    </div>
+                </div>
+                <div class="video-card">
+                    <video controls poster="picture/gameplay.jpg" title="智能少年">
+                        <source src="picture/2d031edd44b3bc87e3048e254f819bd2.mp4" type="video/mp4">
+                    </video>
+                    <div class="video-info">
+                        <h3 class="video-title">智能少年</h3>
+                        <p class="video-desc">视频展示 | 双击放大</p>
+                    </div>
+                </div>
+                <!-- 可添加更多视频卡片 -->
+            </div>
+        </div>
+    </section>
+
+    <section id="3d-models" class="section">
+        <div class="container">
+            <h2 class="section-title">3D模型</h2>
+            <div class="models-grid">
+                <div class="model-card">
+                    <img src="picture/592a6ff38c43521f86d08d4b678e0d87.png" alt="3D模型展示1">
+                </div>
+                <div class="model-card">
+                    <img src="picture/b23eb6ae0623237bdfe780727619825b.png" alt="3D模型展示2">
+                </div>
+                <div class="model-card">
+                    <img src="picture/6b67aaf8296a6bf12adf2c896375f099.png" alt="3D模型展示3">
+                </div>
+                <div class="model-card">
+                    <img src="picture/f8ac65f76506fc7ee558b1a9a201b906.png" alt="3D模型展示4">
+                </div>
+            </div>
+        </div>
+    </section>
+    <section id="music">
+        <div class="container">
+            <h2 class="section-title">背景音乐</h2>
+            <div class="audio-player">
+                <audio autoplay loop controls>
+                    <source src="music/passo bem solto.mp3" type="audio/mpeg">
+                    您的浏览器不支持音频播放。
+                </audio>
+            </div>
+        </div>
+    </section>
+    <section id="contact">
+        <div class="container">
+            <h2 class="section-title">联系方式</h2>
+            <div class="contact-info">
+                <div class="contact-item">
+                    <i class="fas fa-phone"></i>
+                    <span>电话: 18301178975</span>
+                </div>
+                <div class="contact-item">
+                    <i class="fab fa-weixin"></i>
+                    <span>微信: Ariana_In</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <p>&copy; [年份] 个人网站. 保留所有权利.</p>
+        </div>
+    </footer>
+
+    <script>
+        // 双击视频放大功能
+        document.querySelectorAll('.video-card video').forEach(video => {
+            video.addEventListener('dblclick', function() {
+                if (this.requestFullscreen) {
+                    this.requestFullscreen();
+                } else if (this.webkitRequestFullscreen) {
+                    this.webkitRequestFullscreen();
+                } else if (this.msRequestFullscreen) {
+                    this.msRequestFullscreen();
+                }
+            });
+        });
+    </script>
+        // 加载游戏数据
+        window.addEventListener('DOMContentLoaded', () => {
+            // 动态设置3D模型板块滚动边距
+            const headerHeight = document.querySelector('header').offsetHeight;
+            const modelsSection = document.querySelector('#3d-models');
+            if (modelsSection) {
+                const sectionPaddingTop = parseInt(window.getComputedStyle(modelsSection).paddingTop);
+                modelsSection.style.scrollMarginTop = `${headerHeight + sectionPaddingTop + 120}px`;
+            }
+            // 这里可以添加动态加载游戏的代码
+        });
+        // 移除所有可能阻止默认锚点跳转的JS代码
+    </script>
+</body>
+</html>
